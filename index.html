@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Future Scanning Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f4f4;
+text-align:center;
+margin:0;
+}
+
+.start-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#1c1c1c;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.start-screen h1{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.start-screen button{
+padding:16px 32px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#5A9EC6;
+color:white;
+cursor:pointer;
+}
+
+#gameArea{
+padding:20px;
+}
+
+#scoreBoard{
+font-size:20px;
+margin-bottom:10px;
+}
+
+#mapContainer{
+position:relative;
+width:900px;
+margin:auto;
+}
+
+#gameBoard{
+width:100%;
+display:block;
+}
+
+.domain{
+position:absolute;
+width:140px;
+height:140px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.economy{ top:90px; right:230px; }
+.technology{ top:250px; right:60px; }
+.socio{ bottom:150px; right:210px; }
+.wellbeing{ bottom:150px; left:210px; }
+.governance{ top:250px; left:60px; }
+.environment{ top:90px; left:230px; }
+
+.domain:hover{
+box-shadow:0 0 25px rgba(255,255,255,0.9);
+}
+
+#waveCard{
+width:320px;
+margin:20px auto;
+padding:20px;
+border-radius:12px;
+color:white;
+font-size:18px;
+display:none;
+}
+
+#summaryBox{
+width:650px;
+margin:20px auto;
+padding:18px;
+background:white;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+button{
+padding:10px 20px;
+margin:6px;
+font-size:16px;
+border:none;
+border-radius:6px;
+background:#3f7ac6;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#2c5da0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" class="start-screen">
+<h1>Future Scanning Game</h1>
+<p>Explore future waves that may affect your profession.</p>
+<button onclick="startGame()">Start Game</button>
+</div>
+
+<div id="gameArea" style="display:none;">
+
+<div id="scoreBoard">Score: <span id="score">0</span></div>
+
+<div id="mapContainer">
+<img src="map.png" id="gameBoard">
+
+<div class="domain economy" onclick="drawWave('Economy')"></div>
+<div class="domain technology" onclick="drawWave('Technology')"></div>
+<div class="domain socio" onclick="drawWave('Socio-cultural')"></div>
+<div class="domain wellbeing" onclick="drawWave('Wellbeing')"></div>
+<div class="domain governance" onclick="drawWave('Governance')"></div>
+<div class="domain environment" onclick="drawWave('Environment')"></div>
+
+</div>
+
+<div id="waveCard"></div>
+
+<div id="summaryBox">
+<h3>Scenario Summary</h3>
+<p id="summaryText">Click a domain on the map to reveal a future wave.</p>
+</div>
+
+<button onclick="triggerShock()">Shock Event</button>
+<button onclick="generateNews()">Generate 2036 News</button>
+<button onclick="downloadReport()">Download PDF Report</button>
+
+</div>
+
+<script>
+
+let score = 0
+let currentWave = ""
+let currentShock = ""
+
+const waves = {
+Economy:["AI-driven markets","Universal basic income","Global digital currency"],
+Technology:["Human-AI collaboration","Quantum internet","Smart cities expansion"],
+"Socio-cultural":["Virtual communities","Global cultural fusion","Digital identity norms"],
+Wellbeing:["AI healthcare assistants","Mental health tech","Longevity medicine"],
+Governance:["AI policy councils","Digital democracy","Global cyber law"],
+Environment:["Climate migration","Ocean farming","Carbon capture cities"]
+}
+
+const colors = {
+Economy:"#4CAF50",
+Technology:"#9E9E9E",
+"Socio-cultural":"#9C27B0",
+Wellbeing:"#E57373",
+Governance:"#D4AF37",
+Environment:"#5A9EC6"
+}
+
+const shocks=[
+"Global AI regulation treaty",
+"Worldwide internet outage",
+"Breakthrough in fusion energy",
+"Mass climate migration",
+"Global economic collapse"
+]
+
+function startGame(){
+document.getElementById("startScreen").style.display="none"
+document.getElementById("gameArea").style.display="block"
+}
+
+function drawWave(domain){
+
+let list = waves[domain]
+let wave = list[Math.floor(Math.random()*list.length)]
+currentWave = wave
+
+let card = document.getElementById("waveCard")
+card.style.display="block"
+card.style.background = colors[domain]
+card.innerHTML = "<b>"+domain+"</b><br>"+wave
+
+document.getElementById("summaryText").innerText =
+"Wave detected in "+domain+": "+wave
+
+score += 10
+updateScore()
+
+}
+
+function triggerShock(){
+
+currentShock = shocks[Math.floor(Math.random()*shocks.length)]
+
+document.getElementById("summaryText").innerText +=
+" | Shock Event: "+currentShock
+
+score += 20
+updateScore()
+
+}
+
+function generateNews(){
+
+let text = "In 2036, "+currentWave+" combined with "+currentShock+" has reshaped society."
+
+document.getElementById("summaryText").innerText = text
+
+score += 30
+updateScore()
+
+}
+
+function updateScore(){
+document.getElementById("score").innerText = score
+}
+
+async function downloadReport(){
+
+const { jsPDF } = window.jspdf
+let doc = new jsPDF()
+
+doc.text("Future Scanning Report",20,20)
+doc.text("Wave: "+currentWave,20,40)
+doc.text("Shock Event: "+currentShock,20,55)
+
+doc.save("future_report_2036.pdf")
+
+}
+
+</script>
+
+</body>
+</html>

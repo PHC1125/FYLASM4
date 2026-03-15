@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Future Scanning Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f5f5f5;
+padding:30px;
+}
+
+.map{
+position:relative;
+width:700px;
+margin:auto;
+}
+
+.map img{
+width:100%;
+}
+
+.zone{
+position:absolute;
+cursor:pointer;
+}
+
+/* 六個區域 */
+
+.tech{top:200px; right:30px; width:150px; height:150px;}
+.economy{top:60px; right:200px; width:150px; height:150px;}
+.environment{top:60px; left:200px; width:150px; height:150px;}
+.governance{top:200px; left:30px; width:150px; height:150px;}
+.wellbeing{bottom:60px; left:200px; width:150px; height:150px;}
+.socio{bottom:60px; right:200px; width:150px; height:150px;}
+
+.card{
+background:white;
+padding:20px;
+margin:20px auto;
+width:450px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+button{
+padding:10px 18px;
+font-size:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Future Scanning Game</h1>
+
+<p>Click a domain on the map to draw a wave card</p>
+
+<div class="map">
+
+<img src="map.png">
+
+<div class="zone tech" onclick="draw('Technology')"></div>
+<div class="zone economy" onclick="draw('Economy')"></div>
+<div class="zone environment" onclick="draw('Environment')"></div>
+<div class="zone governance" onclick="draw('Governance')"></div>
+<div class="zone wellbeing" onclick="draw('Wellbeing')"></div>
+<div class="zone socio" onclick="draw('Socio-cultural')"></div>
+
+</div>
+
+<div class="card" id="wave">
+Wave card will appear here
+</div>
+
+<button onclick="future()">Generate 2036 Headline</button>
+
+<div class="card" id="future">
+Future headline will appear here
+</div>
+
+<script>
+
+const waves={
+
+Technology:[
+"Artificial Intelligence",
+"Robotics",
+"Virtual Reality",
+"Automation"
+],
+
+Economy:[
+"Digital Economy",
+"Global Recession",
+"Crypto Finance"
+],
+
+Environment:[
+"Climate Change",
+"Renewable Energy",
+"Sustainability Movement"
+],
+
+Governance:[
+"AI Regulation",
+"Global Policies",
+"Digital Surveillance"
+],
+
+Wellbeing:[
+"Mental Health Awareness",
+"Work-Life Balance",
+"Health Technology"
+],
+
+"Socio-cultural":[
+"Influencer Culture",
+"Online Communities",
+"Digital Identity"
+]
+
+}
+
+function draw(domain){
+
+let list=waves[domain]
+
+let random=list[Math.floor(Math.random()*list.length)]
+
+window.currentWave=random
+window.currentDomain=domain
+
+document.getElementById("wave").innerHTML=
+
+"<b>Domain:</b> "+domain+
+"<br><br><b>Wave:</b> "+random
+
+}
+
+function future(){
+
+if(!window.currentWave){
+
+alert("Click a domain first")
+
+return
+
+}
+
+let text=
+
+"<b>2036 BREAKING NEWS</b><br><br>"+
+
+window.currentWave+
+
+" reshapes the future of many professions."
+
+document.getElementById("future").innerHTML=text
+
+}
+
+</script>
+
+</body>
+
+</html>
